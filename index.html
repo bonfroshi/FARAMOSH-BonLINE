@@ -22,6 +22,70 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    /* ═══════════ باجی ڤێریفای سەرووی ناونیشان ═══════════ */
+/* ═══════════ باجی ڤێریفای سەرووی ناونیشان (ئەنیمەیشنی ڕەنگ) ═══════════ */
+.badge-verified-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  
+  /* باکگراوندێکی جووڵاو لە نێوان سەوز و زێڕین */
+  background: linear-gradient(90deg, 
+    rgba(34, 197, 94, 0.15) 0%, 
+    rgba(233, 196, 106, 0.25) 50%, 
+    rgba(34, 197, 94, 0.15) 100%);
+  background-size: 200% auto;
+  border: 1px solid rgba(233, 196, 106, 0.4);
+  color: #4ADE80;
+  
+  /* سێ ئەنیمەیشن: یەکەم بۆ دەرکەوتن، دووەم بۆ جووڵەی باکگراوند، سێیەم بۆ درەوشانەوە */
+  animation: 
+    riseIn 0.7s var(--ease) both,
+    badgeGradient 4s linear infinite,
+    badgeGlow 3s ease-in-out infinite alternate;
+  animation-delay: 0.1s, 0s, 0s;
+}
+
+/* ئەنیمەیشنی جووڵەی ڕەنگەکان */
+@keyframes badgeGradient {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ئەنیمەیشنی درەوشانەوە و گۆڕینی ڕەنگی نووسینەکە */
+@keyframes badgeGlow {
+  0% {
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.2);
+    border-color: rgba(34, 197, 94, 0.5);
+    text-shadow: 0 0 5px rgba(34, 197, 94, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 18px rgba(233, 196, 106, 0.5);
+    border-color: rgba(233, 196, 106, 0.8);
+    color: #FDE047; /* دەگۆڕێت بۆ زێڕینی ڕووناک */
+    text-shadow: 0 0 10px rgba(233, 196, 106, 0.7);
+  }
+}
+
+/* ئەنیمەیشن بۆ ئایکۆنە سەوزەکە */
+.badge-verified-top svg {
+  transition: fill 0.5s ease;
+  animation: iconPulse 2s infinite alternate;
+}
+
+@keyframes iconPulse {
+  0% { fill: #4ADE80; transform: scale(1); }
+  100% { fill: #FDE047; transform: scale(1.15); }
+}
     /* ═══════════ فۆنتەکان ═══════════ */
     @font-face {
       font-family: 'NRT';
@@ -1107,10 +1171,19 @@
       </div>
         
       <!-- ناوەڕۆک -->
+            <!-- ناوەڕۆک -->
       <div class="content">
+        
+        <!-- ئەمە ئەو باجەیە کە خستووەتە سەرەوە -->
+        <div class="badge-verified-top">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.2 14.3-3.6-3.6 1.4-1.4 2.2 2.2 4.8-4.8 1.4 1.4-6.2 6.2z"/>
+          </svg>
+          <span>Verified Pro</span>
+        </div>
+
         <h1>FARAMOSH | BonLINE</h1>
         <p class="tag">بۆ دەستکەوتنی بۆنی دڵخوازی خۆت</p>
-
         <div class="offer">
           <span class="bottle flip" aria-hidden="true">
             <svg class="icon-svg icon-scent" viewBox="0 0 20 34"><use href="#i-spray"/></svg>
@@ -1188,7 +1261,7 @@
                 <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
               </svg>
             </span>
-            <span class="btn-txt">ئێمە لە ئینســتاگرام</span>
+            <span class="btn-txt">ئێمە لە ئیــــنـســتاگرام</span>
             <span class="btn-arrow">➔</span>
           </a>
 
@@ -1199,7 +1272,7 @@
                 <path d="M21.94 4.66c-.18-.83-.93-1.32-1.76-1.15L2.76 7.43c-.91.21-1.48 1.12-1.27 2.03.13.56.55 1.01 1.1 1.18l4.26 1.33 1.62 5.21c.21.68.84 1.14 1.55 1.14.48 0 .94-.21 1.26-.58l2.24-2.58 4.19 3.09c.34.25.75.38 1.17.38.92 0 1.7-.68 1.85-1.59L22.02 6.4c.06-.58-.02-1.17-.08-1.74zM9.49 14.37l-.43 3.24-1.26-4.05 9.81-6.12-8.12 6.93z"/>
               </svg>
             </span>
-            <span class="btn-txt">ئێمە لە تـێلــــــێـگـرام</span>
+            <span class="btn-txt">ئێمە لە تـــــێلــــــێـــگـرام</span>
             <span class="btn-arrow">➔</span>
           </a>
            <!-- شوێنمان -->
@@ -1209,7 +1282,7 @@
                 <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
               </svg>
             </span>
-            <span class="btn-txt">  نـــاونـــیــشـــانــــمــــان<small >  <br> لە سەر  نــەخـشــە  </small></span>
+            <span class="btn-txt">  نـــاونـــیــــشـــانــــمـــــــــان<small >  <br> لە سەر  نــەخـشــە  </small></span>
             <span class="btn-arrow">➔</span>
           </a>
 
