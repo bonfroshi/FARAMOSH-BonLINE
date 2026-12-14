@@ -1161,6 +1161,422 @@
   }
 }
 
+/* بۆ مینیو*/
+/* ═══════════ مینیوی بۆنەکان ═══════════ */
+.products {
+  margin-bottom: 24px;
+  padding: 0 2px;
+}
+
+.products-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.products-head .line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(233,196,106,0.55), transparent);
+}
+.products-title {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--gold-hi);
+  white-space: nowrap;
+  text-shadow: 0 0 12px rgba(233,196,106,0.35);
+}
+.products-sub {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  letter-spacing: 0.2px;
+}
+
+/* گرید */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (max-width: 360px) {
+  .products-grid { gap: 8px; }
+}
+
+/* کارتی بۆن */
+.product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  background: linear-gradient(165deg,
+    rgba(22, 30, 46, 0.78),
+    rgba(9, 13, 22, 0.92));
+  border: 1px solid rgba(233, 196, 106, 0.12);
+  box-shadow:
+    0 10px 28px -18px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  animation: riseIn 0.7s var(--ease) both;
+}
+.product:nth-child(1) { animation-delay: 0.10s; }
+.product:nth-child(2) { animation-delay: 0.16s; }
+.product:nth-child(3) { animation-delay: 0.22s; }
+.product:nth-child(4) { animation-delay: 0.28s; }
+.product:nth-child(5) { animation-delay: 0.34s; }
+.product:nth-child(6) { animation-delay: 0.40s; }
+
+.product:hover,
+.product:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(233, 196, 106, 0.45);
+  box-shadow:
+    0 22px 40px -18px rgba(233, 196, 106, 0.55),
+    0 0 0 1px rgba(233, 196, 106, 0.1) inset;
+  outline: none;
+}
+.product:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* وێنە + پاشبنەمای یەدەگ */
+.product-img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(233,196,106,0.16), transparent 60%),
+    linear-gradient(145deg, #1A2233, #0A0F18);
+}
+.product-img::before {
+  content: "FARAMOSH";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  color: rgba(233, 196, 106, 0.55);
+}
+.product-img img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s var(--ease), filter 0.5s ease;
+}
+.product:hover .product-img img {
+  transform: scale(1.08);
+  filter: brightness(1.05);
+}
+
+/* گرادیۆنی خوارەوە بۆ خوێندنەوەی ناو */
+.product-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, transparent 55%, rgba(5,7,12,0.85) 100%);
+  pointer-events: none;
+}
+
+/* تاگی بچووک */
+.product-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #1A1405;
+  background: linear-gradient(135deg, var(--gold-hi), var(--gold-2));
+  box-shadow: 0 4px 12px -4px rgba(201, 162, 39, 0.85);
+  animation: tagPop 0.8s var(--ease) 0.6s both;
+}
+@keyframes tagPop {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* زانیاری */
+.product-info {
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.product-name {
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--gold-hi);
+  line-height: 1.25;
+  text-shadow: 0 0 10px rgba(233, 196, 106, 0.22);
+}
+.product-desc {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 500;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.product-cta {
+  margin-top: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.2px;
+  transition: gap 0.3s ease, color 0.3s ease;
+}
+.product:hover .product-cta {
+  gap: 8px;
+  color: var(--gold-hi);
+}
+/* ═══════════ دوگمەی offer — دەبێتە کلیک ═══════════ */
+.offer {
+  cursor: pointer;
+  border: 1px solid rgba(233, 196, 106, 0.3);
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+}
+.offer:hover,
+.offer:focus-visible {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 14px 42px -10px rgba(233, 196, 106, 1),
+    0 0 0 1px rgba(255, 244, 210, 0.15) inset;
+  outline: none;
+}
+.offer:active {
+  transform: scale(0.97);
+}
+.offer:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* کاریتێکی هێنانی کلیک */
+.offer-caret {
+  display: inline-block;
+  font-size: 10px;
+  margin-inline-start: 4px;
+  color: var(--gold);
+  animation: caretBounce 1.8s ease-in-out infinite;
+}
+@keyframes caretBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50%      { transform: translateY(2px); opacity: 1; }
+}
+
+/* ═══════════ مۆدالی مینیوی بۆنەکان ═══════════ */
+.products-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 7, 12, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.products-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.products-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px 24px 0 0;
+  overflow: hidden;
+  background: linear-gradient(165deg,
+    rgba(22, 30, 46, 0.98),
+    rgba(9, 13, 22, 0.99));
+  border: 1px solid rgba(233, 196, 106, 0.35);
+  border-bottom: none;
+  box-shadow: 0 -30px 80px -20px rgba(0, 0, 0, 0.95);
+  transform: translateY(100%);
+  transition: transform 0.55s cubic-bezier(.22, 1, .36, 1);
+}
+.products-overlay.is-open .products-modal {
+  transform: translateY(0);
+}
+
+/* دەستگیرە (grab handle) */
+.products-modal-head {
+  position: relative;
+  flex-shrink: 0;
+  padding: 10px 18px 14px;
+  background: linear-gradient(180deg,
+    rgba(22, 30, 46, 0.98),
+    rgba(14, 19, 30, 0.98));
+  border-bottom: 1px solid rgba(233, 196, 106, 0.14);
+}
+.products-grab {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(233, 196, 106, 0.4);
+  margin: 0 auto 12px;
+}
+.products-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.products-modal-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--gold-hi);
+  text-shadow: 0 0 12px rgba(233, 196, 106, 0.35);
+  margin: 0;
+}
+.products-modal-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.products-close {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(233, 196, 106, 0.25);
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.products-close:hover,
+.products-close:focus-visible {
+  background: rgba(233, 196, 106, 0.15);
+  border-color: rgba(233, 196, 106, 0.6);
+  transform: rotate(90deg);
+  outline: none;
+}
+
+/* بدنه — لێرە دەسووڕێت */
+.products-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px;
+  overscroll-behavior: contain;
+}
+
+/* مۆبایلی بچووک */
+@media (max-width: 380px) {
+  .products-modal-head { padding: 8px 14px 12px; }
+  .products-modal-body { padding: 12px; }
+}
+
+.offer-wrap {
+  position: relative;
+  display: inline-block;
+}
+.corner-hand {
+  position: absolute;
+  top: -18px;
+  z-index: 3;
+  font-size: 24px;
+  line-height: 1;
+  pointer-events: none;
+}
+.corner-hand.left {
+  left: -14px;
+  animation: handLeft 1.3s ease-in-out infinite;
+}
+.corner-hand.right {
+  right: -14px;
+  animation: handRight 1.3s ease-in-out infinite;
+}
+@keyframes handLeft {
+  0%, 100% { transform: translate(-3px, -3px) rotate(-45deg); }
+  50%      { transform: translate(3px, 3px) rotate(-45deg); }
+}
+@keyframes handRight {
+  0%, 100% { transform: translate(3px, -3px) rotate(45deg); }
+  50%      { transform: translate(-3px, 3px) rotate(45deg); }
+}
+svg.corner-hand {
+  width: 20px;
+  height: 19px;
+  top: -18px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
+}
+.corner-hand.left {
+  left: -10px;
+}
+.corner-hand.right {
+  right: -10px;
+}
+.tap-text {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  z-index: 3;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #1A1405;
+  background: #E9C46A;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  animation: tapText 6s ease-in-out infinite;
+}
+@keyframes tapText {
+  0%, 60%, 100% { opacity: 0; transform: translate(-50%, -6px) scale(0.8); }
+  68%, 92%      { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
 
 
   </style>
@@ -1194,6 +1610,22 @@
       <rect x="7" y="21.6" width="6" height=".9" fill="#081634"/>
       <rect x="8" y="23.5" width="4" height=".7" fill="#081634" fill-opacity=".7"/>
     </symbol>
+  <linearGradient id="hand-skin" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#FFE680"/>
+  <stop offset=".55" stop-color="#FFC93C"/>
+  <stop offset="1" stop-color="#F09A1A"/>
+</linearGradient>
+<symbol id="i-point" viewBox="0 0 64 64">
+  <g transform="rotate(180 32 32)" fill="url(#hand-skin)" stroke="#C97A10" stroke-width="1.2">
+    <rect x="45" y="29" width="11" height="22" rx="5.5"/>
+    <rect x="36" y="26" width="11.5" height="24" rx="5.7"/>
+    <rect x="27" y="24" width="12" height="25" rx="6"/>
+    <path d="M17 38 H55 V46 C55 56 47 62 37 62 C26 62 17 55 17 45 Z"/>
+    <rect x="16" y="3" width="13" height="45" rx="6.5"/>
+    <rect x="17" y="35" width="12" height="23" rx="6" transform="rotate(-48 23 46)"/>
+    <ellipse cx="22.5" cy="10" rx="3.2" ry="4.5" fill="#FFF3B8" stroke="none" opacity=".8"/>
+  </g>
+</symbol>
   </svg>
 
   <!-- کارت -->
@@ -1236,17 +1668,23 @@
 
         <h1>FARAMOSH | BonLINE</h1>
         <p class="tag">بۆ دەستکەوتنی بۆنی دڵخوازی خۆت</p>
-        <div class="offer">
-          <span class="bottle flip" aria-hidden="true">
-            <svg class="icon-svg icon-scent" viewBox="0 0 20 34"><use href="#i-spray"/></svg>
-            <span class="mist"><i></i><i></i><i></i></span>
-          </span>
-          <span>بۆن لای ئێمە بەشەرتی مانەوەیە</span>
-          <span class="bottle" aria-hidden="true">
-            <svg class="icon-svg icon-scent" viewBox="0 0 20 34"><use href="#i-spray"/></svg>
-            <span class="mist"><i></i><i></i><i></i></span>
-          </span>
-        </div>
+        <div class="offer-wrap">
+<svg class="corner-hand left" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><use href="#i-point"/></svg>
+<svg class="corner-hand right" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><use href="#i-point"/></svg>
+<span class="tap-text" aria-hidden="true">کرتە بکە</span>
+      <button class="offer" id="offerBtn" type="button"
+        aria-haspopup="dialog" aria-controls="productsOverlay"
+        aria-label="کردنەوەی مینیوی بۆنەکان">
+  <span class="bottle flip" aria-hidden="true">
+    <svg class="icon-svg icon-scent" viewBox="0 0 20 34"><use href="#i-spray"/></svg>
+    <span class="mist"><i></i><i></i><i></i></span>
+  </span>
+  <span>بۆن لای ئێمە بەشەرتی مانەوەیە<span class="offer-caret" aria-hidden="true">▾</span></span>
+  <span class="bottle" aria-hidden="true">
+    <svg class="icon-svg icon-scent" viewBox="0 0 20 34"><use href="#i-spray"/></svg>
+    <span class="mist"><i></i><i></i><i></i></span>
+  </span>
+</button></div>
 
         <nav class="links" aria-label="لینکەکان">
 
@@ -1351,7 +1789,30 @@
 
     </main>
   </div>
+<!-- ═══════════ مۆدالی مینیوی بۆنەکان ═══════════ -->
+<div class="products-overlay" id="productsOverlay"
+     role="dialog" aria-modal="true"
+     aria-labelledby="productsModalTitle">
+  <div class="products-modal">
 
+    <div class="products-modal-head">
+      <div class="products-grab" aria-hidden="true"></div>
+      <div class="products-head-row">
+        <div>
+          <h2 class="products-modal-title" id="productsModalTitle">کۆلێکشنی بۆنەکان</h2>
+          <p class="products-modal-sub">دەست بنێ بە بۆنێک بۆ داواکردن لە واتسئاپ</p>
+        </div>
+        <button class="products-close" id="productsClose" type="button"
+                aria-label="داخستنی مینیو">✕</button>
+      </div>
+    </div>
+
+    <div class="products-modal-body">
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+  </div>
+</div>
   <!-- واتسئاپی فلۆتینگ -->
   <a class="float-wa" href="https://wa.me/9647701968060?text=السَّلَامُ عَلَيْكُم"
      target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -1390,5 +1851,156 @@
       }
     })();
   </script>
+  
+<script>
+(function () {
+  "use strict";
+
+  /* ═══════════ ڕێکخستن ═══════════ */
+  const SITE_URL = "https://bonfroshi.github.io/FARAMOSH-BonLINE/";
+  const WA_NUMBER = "9647502018060";
+  const WA_BASE = "https://wa.me/" + WA_NUMBER + "?text=";
+
+  /* ═══════════ لیستی ٣٢ بۆن — تەنها ئێرە دەگۆڕیت ═══════════ */
+  /* ═══════════ لیستی ٣٢ بۆن — تەنها ئێرە دەگۆڕیت ═══════════ */
+const PRODUCTS = [
+  { img: "images/1.jpg",  name: "Boss The Scent Elixir For Him",  desc: "بۆنی گەرم و بەهێز بۆ پیاوان",       tag: "Hugo Boss"   },
+  { img: "images/2.jpg",  name: "Delina",                         desc: "بۆنی گوڵاوی و ژنانە",              tag: "Marly"       },
+  { img: "images/3.jpg",  name: "Bois Impérial",                  desc: "بۆنی دارین و شاهانە",              tag: "Essential"   },
+  { img: "images/4.jpg",  name: "212 Men",                        desc: "بۆنی وەرزشی و خێرا",               tag: "212"         },
+  { img: "images/5.jpg",  name: "Tuscan Leather",                 desc: "لەیدەری تایبەت و کلاسیک",          tag: "Tom Ford"    },
+  { img: "images/6.jpg",  name: "Silverado 21",                   desc: "بۆنی زیوینی و سارد",               tag: "Amaran"      },
+  { img: "images/7.jpg",  name: "Black Touch",                    desc: "ڕەشی تایبەت و مەخمەلی",             tag: "Franck Olivier" },
+  { img: "images/8.jpg",  name: "Romantic",                       desc: "بۆنی ڕۆمانسی و نەرم",              tag: "Jeanne Arthes" },
+  { img: "images/9.jpg",  name: "Boss Bottled Night",             desc: "بۆنی شەوانەی Boss",                tag: "Hugo Boss"   },
+  { img: "images/10.jpg", name: "Le Male",                        desc: "بۆنی ناسراو و سەرنجڕاکێش",          tag: "JPG"         },
+  { img: "images/11.jpg", name: "Boccanera",                      desc: "بۆنی ڕەسەن و تایبەت",              tag: "Orto Parisi" },
+  { img: "images/12.jpg", name: "Sauvage Elixir",                 desc: "بۆنی بەهێز و سەرنجڕاکێش",          tag: "Dior"        },
+  { img: "images/13.jpg", name: "Ombré Leather Parfum",           desc: "لەیدەری گەرم و تایبەت",            tag: "Tom Ford"    },
+  { img: "images/14.jpg", name: "Boss Bottled Unlimited",         desc: "بۆنی فریش و بەهێز",                tag: "Hugo Boss"   },
+  { img: "images/15.jpg", name: "Boccanera",                      desc: "بۆنی ڕەسەن و تایبەت",              tag: "Orto Parisi" },
+  { img: "images/16.jpg", name: "Bergamask",                      desc: "بۆنی بەرگامۆتی تایبەت",            tag: "Orto Parisi" },
+  { img: "images/17.jpg", name: "Very Musc",                      desc: "بۆنی مەسکی تایبەت",                tag: "M. Micallef" },
+  { img: "images/18.jpg", name: "Lapidus Pour Homme",             desc: "بۆنی کلاسیکی پیاوانە",              tag: "Ted Lapidus" },
+  { img: "images/19.jpg", name: "Y Eau de Parfum",                desc: "بۆنی مۆدێرن و شیک",                tag: "YSL"         },
+  { img: "images/20.jpg", name: "Megamare",                       desc: "بۆنی دەریایی و بەهێز",             tag: "Orto Parisi" },
+  { img: "images/21.jpg", name: "Cuoium",                         desc: "بۆنی لەیدەری تایبەت",              tag: "Orto Parisi" },
+  { img: "images/23.jpg", name: "Boss Bottled Elixir",            desc: "بۆنی گەرم و بەهێز",                tag: "Hugo Boss"   },
+  { img: "images/24.jpg", name: "Megamare",                       desc: "بۆنی دەریایی و بەهێز",             tag: "Orto Parisi" },
+  { img: "images/25.jpg", name: "Boss Bottled",                   desc: "بۆنی کلاسیکی Boss",                tag: "Hugo Boss"   },
+  { img: "images/26.jpg", name: "Boss Bottled Bold Citrus",       desc: "بۆنی لیمۆیی و فریش",               tag: "Hugo Boss"   },
+  { img: "images/27.jpg", name: "Ombré Leather",                  desc: "لەیدەری ڕەسەن و تایبەت",           tag: "Tom Ford"    },
+  { img: "images/28.jpg", name: "Boccanera",                      desc: "بۆنی ڕەسەن و تایبەت",              tag: "Orto Parisi" },
+  { img: "images/29.jpg", name: "9PM",                            desc: "بۆنی شەوانەی شیرین",               tag: "Afnan"       },
+  { img: "images/30.jpg", name: "Ombre Nomade",                   desc: "بۆنی داری و دووکەڵی",              tag: "Louis Vuitton" },
+  { img: "images/31.jpg", name: "Boss Bottled Beyond",            desc: "بۆنی نوێی Boss",                    tag: "Hugo Boss"   },
+  { img: "images/32.jpg", name: "Aqua Pura",                      desc: "بۆنی ئاوی و فریش",                  tag: "Fragrance World" },
+  { img: "images/33.jpg", name: "Le Male Elixir",                 desc: "بۆنی تیژ و شیرین",                  tag: "JPG"         }
+];
+
+  /* ═══════════ دروستکردنی نامە ═══════════ */
+  function buildMessage(p, withImageUrl) {
+    let msg = "السلام عليكم  زانیاری دەربارەی ئەم بۆنە  نرخی ؟\n" + p.name;
+    if (withImageUrl) {
+      msg += "\n\n" + SITE_URL + p.img;
+    }
+    return msg;
+  }
+
+  /* ═══════════ Web Share API — وێنە + دەق ═══════════ */
+  async function shareProduct(p) {
+    const imgUrl = SITE_URL + p.img;
+    const text = buildMessage(p, false);
+
+    try {
+      const res = await fetch(imgUrl, { mode: "cors" });
+      if (!res.ok) throw new Error("fetch failed");
+      const blob = await res.blob();
+      const ext = (p.img.split(".").pop() || "jpg").toLowerCase();
+      const mime = blob.type || (ext === "webp" ? "image/webp" : "image/jpeg");
+      const file = new File([blob], "FARAMOSH-" + p.name + "." + ext, { type: mime });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: p.name,
+          text: text
+        });
+        return true;
+      }
+    } catch (err) {
+      console.warn("Web Share نەکرا، دەچێتە fallback:", err);
+    }
+    return false;
+  }
+
+  /* ═══════════ دروستکردنی کارتەکان ═══════════ */
+  const grid = document.getElementById("productsGrid");
+
+  PRODUCTS.forEach(function (p, i) {
+    const a = document.createElement("a");
+    a.className = "product";
+    a.target = "_blank";
+    a.rel = "noopener";
+    // Fallback: لینکی وێنە لە دەقدا
+    a.href = WA_BASE + encodeURIComponent(buildMessage(p, true));
+    a.style.animationDelay = (i * 0.02).toFixed(2) + "s";
+    a.innerHTML =
+      '<div class="product-img">' +
+        '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy" decoding="async" ' +
+             'onerror="this.style.display=\'none\'">' +
+        '<span class="product-tag">' + p.tag + '</span>' +
+      '</div>' +
+      '<div class="product-info">' +
+        '<h3 class="product-name">' + p.name + '</h3>' +
+        '<p class="product-desc">' + p.desc + '</p>' +
+        '<span class="product-cta">داواکردن ➔</span>' +
+      '</div>';
+
+    // Intercept click → Web Share
+    a.addEventListener("click", async function (e) {
+      if (!navigator.share || !navigator.canShare) return;
+
+      e.preventDefault();
+      const shared = await shareProduct(p);
+
+      if (!shared) {
+        window.location.href = WA_BASE + encodeURIComponent(buildMessage(p, true));
+      }
+    });
+
+    grid.appendChild(a);
+  });
+
+  /* ═══════════ کردنەوە / داخستنی مۆدال ═══════════ */
+  const offerBtn = document.getElementById("offerBtn");
+  const overlay  = document.getElementById("productsOverlay");
+  const closeBtn = document.getElementById("productsClose");
+
+  function openModal() {
+    overlay.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+  function closeModal() {
+    overlay.classList.remove("is-open");
+    document.body.style.overflow = "";
+    offerBtn.focus();
+  }
+
+  offerBtn.addEventListener("click", openModal);
+  closeBtn.addEventListener("click", closeModal);
+
+  overlay.addEventListener("click", function (e) {
+    if (e.target === overlay) closeModal();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && overlay.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+})();
+</script>
 </body>
 </html>
